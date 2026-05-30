@@ -8,7 +8,6 @@ import {
   getUserByEmail,
   getUserFirst,
   getUsers,
-  rawQuery,
   updateUser,
   upsertUser,
 } from "../controllers/user.controller";
@@ -25,6 +24,5 @@ router.put("/users/update/:id", updateUser);
 router.post("/users/upsert/myuser", upsertUser);
 router.delete("/users/:id", deleteUser);
 router.get("/users/aggregation", aggregateUser);
-router.get("/users/query", rawQuery);
 
 export default router;

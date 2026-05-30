@@ -1,8 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 
-import { PrismaNeon } from "@prisma/adapter-neon";
-const adapter = new PrismaNeon({ connectionString: process.env.DATABASE_URL as string })
-const prisma = new PrismaClient({ adapter });
+const prisma = new PrismaClient();
 async function main() {
   // Clean existing data
   await prisma.post.deleteMany();

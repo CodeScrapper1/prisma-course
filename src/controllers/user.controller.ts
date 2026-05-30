@@ -40,7 +40,6 @@ export const createMany = async (req: Request, res: Response) => {
         { email: "user2@test.com", name: "User 2" },
         { email: "user3@test.com", name: "User 3" },
       ],
-      skipDuplicates: true, // ← skip if email already exists
     });
 
     res.status(200).json({
@@ -137,7 +136,7 @@ export const updateUser = async (req: Request, res: Response) => {
     const { id } = req.params;
 
     const updated = await prisma.user.update({
-      where: { id: parseInt(id as string) },
+      where: { id: id as string },
       data: { name: "John Updated", isActive: false },
     });
 
@@ -170,7 +169,7 @@ export const deleteUser = async (req: Request, res: Response) => {
     const { id } = req.params;
 
     const deleted = await prisma.user.delete({
-      where: { id: parseInt(id as string) },
+      where: { id: id as string },
     });
     res.status(200).json({
       success: true,
@@ -212,26 +211,6 @@ export const aggregateUser = async (req: Request, res: Response) => {
       result: stats,
       totalUsers: total,
       byRole,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      result: "User not exist",
-    });
-    console.error(error, "error");
-  }
-};
-
-export const rawQuery = async (req: Request, res: Response) => {
-  try {
-    const table = "users";
-    const result = await prisma.$queryRawUnsafe(
-      `SELECT * FROM "${table}" LIMIT 10`,
-    );
-
-    res.status(200).json({
-      success: true,
-      result: result
     });
   } catch (error) {
     res.status(500).json({

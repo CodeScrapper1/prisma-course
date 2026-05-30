@@ -4,7 +4,7 @@ import { prisma } from "../lib/prisma";
 export const updateManyPosts = async (req: Request, res: Response) => {
   try {
     const count = await prisma.post.updateMany({
-      where: { published: false, authorId: 5 },
+      // where: { published: false, authorId: 5 },
       data: { published: true },
     });
     res.status(200).json({
@@ -21,7 +21,7 @@ export const transaction = async (req: Request, res: Response) => {
     const result = await prisma.$transaction(async (tx) => {
       // 1. Debit sender
       const sender = await tx.user.update({
-        where: { id: 5 },
+        where: { id: "5" },
         data: { age: 12 },
       });
 
